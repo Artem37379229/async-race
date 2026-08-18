@@ -1,0 +1,43 @@
+// Color variables
+$primary-color: #007bff;
+$success-color: #28a745;
+$danger-color: #dc3545;
+$dark-color: #222;
+
+// Spacing
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 16px;
+$container-max: 1200px;
+
+// Mixins
+@mixin visually-hidden() {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}
+
+// Utilities
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: none;
+  cursor: pointer;
+  background: $primary-color;
+  color: #fff;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  @include visually-hidden();
+}

@@ -1,0 +1,185 @@
+$color-bg-car: #ffffff;
+$color-border: #e0e0e0;
+$color-text: #333333;
+$color-btn-default: #eaeaea;
+$color-btn-remove: #ff4d4f;
+$color-btn-start: #52c41a;
+
+.car {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid $color-border;
+  border-radius: 8px;
+  background-color: $color-bg-car;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+  // Общий класс для всех кнопок внутри карточки
+  .buttons {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.9;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  // Опции машины (верхняя панель управления)
+  &-options {
+    display: flex;
+    gap: 8px;
+
+    &_select {
+      background-color: $color-btn-default;
+      color: $color-text;
+    }
+
+    &_remove {
+      background-color: $color-btn-remove;
+      color: #ffffff;
+    }
+
+    &_title {
+      margin: 4px 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: $color-text;
+    }
+  }
+
+  // Движение машины (кнопки Старт/Стоп)
+  &-control {
+    display: flex;
+    gap: 8px;
+
+    &_start {
+      background-color: $color-btn-start;
+      color: #ffffff;
+    }
+
+    &_stop {
+      background-color: $color-btn-default;
+      color: $color-text;
+
+      // Можно стилизовать как задизейбленную по умолчанию, если машина стоит
+      &[disabled] {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  // Race track section
+  &-track-section {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid $color-border;
+    height: 150px;
+    width: 88vw;
+  }
+
+  // Car element (colored car for animation)
+  &-element {
+    width: 50px;
+    height: 40px;
+    border-radius: 4px;
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    position: absolute;
+    top: 0;
+    left: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: all 0.1s ease;
+    z-index: 10;
+
+    // Optional: add a visual indicator or pattern
+    &::after {
+      content: '';
+      position: absolute;
+      width: 40%;
+      height: 30%;
+      background-color: rgba(255, 255, 255, 0.3);
+      border-radius: 2px;
+      top: 4px;
+      left: 4px;
+    }
+  }
+
+  // Vertical race track (rail)
+  &-track {
+    flex: 1;
+    width: 100%;
+    background-color: #f5f5f5;
+    border: 1px solid $color-border;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+
+    // Optional: add track lines/pattern (vertical dashed line)
+    &::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: repeating-linear-gradient(
+        to bottom,
+        $color-border 0px,
+        $color-border 20px,
+        transparent 20px,
+        transparent 40px
+      );
+      transform: translateX(-50%);
+    }
+  }
+
+  // Finish flag
+  &-finish-flag {
+    position: absolute;
+    right: 0;
+
+    &_checkered {
+      width: 30px;
+      height: 140px;
+      background: linear-gradient(45deg,
+        #000000 0%, #000000 25%,
+        #ffffff 25%, #ffffff 50%,
+        #000000 50%, #000000 75%,
+        #ffffff 75%, #ffffff 100%
+      );
+      background-size: 10px 10px;
+      border: 2px solid #000000;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        right: -8px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 0;
+        height: 0;
+        border-left: 8px solid #000000;
+        border-top: 6px solid transparent;
+        border-bottom: 6px solid transparent;
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+$header-bg: #ffffff;
+$header-text: #1a1a1a;
+$header-accent: #2563eb; // Синий цвет для ховера/активного состояния
+$header-height: 70px;
+$container-width: 1200px;
+$transition-speed: 0.3s;
+
+.header {
+  width: 100%;
+  height: $header-height;
+  background-color: $header-bg;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  z-index: 1000;
+
+  &__content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+
+
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: inline-flex;
+  }
+
+  &__link {
+    font-family: sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: $header-text;
+    text-decoration: none;
+    text-transform: capitalize; // Автоматически делает первую букву ссылки заглавной
+    position: relative;
+    padding: 5px 0;
+    transition: color $transition-speed ease;
+
+    // Плавное подчеркивание при наведении (эффект линии снизу)
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: $header-accent;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform $transition-speed ease;
+    }
+
+    &:hover {
+      color: $header-accent;
+
+      &::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+    }
+  }
+}

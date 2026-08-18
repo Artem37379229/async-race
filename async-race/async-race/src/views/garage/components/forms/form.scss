@@ -1,0 +1,97 @@
+// Настройки интерфейса
+$color-border-input: #ccc;
+$color-focus: #1890ff;
+$color-btn-create: #1890ff;
+$color-btn-update: #52c41a; // Зеленая кнопка для обновления
+$color-text-white: #ffffff;
+
+// Общие стили для элементов форм (Шаблон)
+%form-input-text {
+  padding: 8px 12px;
+  border: 1px solid $color-border-input;
+  border-radius: 4px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus {
+    border-color: $color-focus;
+    box-shadow: 0 0 0 2px rgba($color-focus, 0.2);
+  }
+}
+
+%form-input-color {
+  width: 40px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid $color-border-input;
+  border-radius: 4px;
+  cursor: pointer;
+  background: none;
+
+  &::-webkit-color-swatch-wrapper { padding: 0; }
+  &::-webkit-color-swatch { border: none; border-radius: 3px; }
+}
+
+%form-label {
+  font-size: 14px;
+  cursor: pointer;
+}
+
+// Глобальное выравнивание всех форм в гараже
+form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+// --- Блок Формы Создания (FormCreate) ---
+.create {
+  &-input {
+    @extend %form-input-text;
+
+    &_color {
+      @extend %form-input-color;
+    }
+  }
+
+  &-label {
+    @extend %form-label;
+  }
+
+  &-button {
+    background-color: $color-btn-create;
+    color: $color-text-white;
+    font-weight: 500;
+
+    &:hover {
+      background-color: darken($color-btn-create, 10%);
+    }
+  }
+}
+
+// --- Блок Формы Обновления (FormUpdate) ---
+.update {
+  &-input {
+    @extend %form-input-text;
+
+    &_color {
+      @extend %form-input-color;
+    }
+  }
+
+  &-label {
+    @extend %form-label;
+  }
+
+  &-button {
+    background-color: $color-btn-update;
+    color: $color-text-white;
+    font-weight: 500;
+
+    &:hover {
+      background-color: darken($color-btn-update, 10%);
+    }
+  }
+}
